@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Select All-Rounders</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:#081b29;
+color:white;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 40px;
+background:#112e42;
+}
+
+header a{
+color:white;
+text-decoration:none;
+font-size:18px;
+}
+
+h1{
+text-align:center;
+margin-top:30px;
+}
+
+p{
+text-align:center;
+margin-bottom:30px;
+}
+
+.players{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+padding:40px;
+}
+
+.card{
+background:#112e42;
+border-radius:15px;
+padding:20px;
+text-align:center;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card img{
+width:120px;
+height:120px;
+border-radius:50%;
+object-fit:cover;
+margin-bottom:15px;
+border:4px solid #FFD700;
+}
+
+.card h2{
+margin-bottom:10px;
+}
+
+.card p{
+margin:8px 0;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:#00abf0;
+color:white;
+cursor:pointer;
+font-size:16px;
+margin-top:10px;
+}
+
+button:hover{
+background:#0088cc;
+}
+
+.next{
+display:flex;
+justify-content:center;
+margin:30px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h2>🏏 Fantasy XI</h2>
+
+<a href="batsman.html">⬅ Back</a>
+
+</header>
+
+<h1>Select All-Rounders</h1>
+
+<p>Select up to 3 All-Rounders</p>
+
+<div class="players">
+
+<div class="card">
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5NtU4stiISytIWfuhAy7iumqxdDlOptbmIM7hY1b5xg&s=1024">
+
+<h2>Hardik Pandya</h2>
+
+<p>India</p>
+
+<p>Credits : 9</p>
+
+<button onclick="selectPlayer('Hardik Pandya')">
+
+Select
+
+</button>
+
+</div>
+
+<div class="card">
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQF0AG2nvNqmMSFp3h8_UVXqgvgUc4yCET7gLWO06HieA&s=1024">
+
+<h2>Ravindra Jadeja</h2>
+
+<p>India</p>
+
+<p>Credits : 9</p>
+
+<button onclick="selectPlayer('Ravindra Jadeja')">
+
+Select
+
+</button>
+
+</div>
+
+<div class="card">
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4ftUtv-ZublqvOOd6R8vYSvnw7FcTyzBbmP0urNLf3Q&s=1024">
+
+<h2>Axar Patel</h2>
+
+<p>India</p>
+
+<p>Credits : 8.5</p>
+
+<button onclick="selectPlayer('Axar Patel')">
+
+Select
+
+</button>
+
+</div>
+
+</div>
+
+<div class="next">
+
+<button onclick="location.href='bowler.html'">
+
+Next ➜ Select Bowlers
+
+</button>
+
+</div>
+
+<script>
+
+let allrounders = JSON.parse(localStorage.getItem("allrounders")) || [];
+
+function selectPlayer(name){
+
+if(allrounders.includes(name)){
+alert("Player already selected");
+return;
+}
+
+if(allrounders.length >= 3){
+alert("Only 3 All-Rounders Allowed");
+return;
+}
+
+allrounders.push(name);
+
+localStorage.setItem("allrounders", JSON.stringify(allrounders));
+
+alert(name + " Selected");
+
+}
+
+</script>
+ <script src="script.js"></script>
+
+</body>
+</html>

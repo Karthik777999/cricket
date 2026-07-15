@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fantasy XI - Cricket Team Builder</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header>
+
+        <div class="logo">
+            🏏 Fantasy XI
+        </div>
+
+        <nav>
+
+            <a href="#">Home</a>
+            <a href="#players">Players</a>
+            <a href="#team">My Team</a>
+            <a href="#">About</a>
+
+
+        </nav>
+
+    </header>
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+
+        <div class="hero-text">
+
+            <h1>Build Your Dream Cricket Team</h1>
+
+            <p>
+                Select your favorite players,
+                choose Captain & Vice Captain,
+                and create your Fantasy XI.
+            </p>
+
+              <section class="search-section">
+
+        <input
+            type="text"
+            id="search"
+            placeholder="Search Player..."
+        >
+
+    </section>
+
+          <button id="buildBtn" onclick="window.location.href='build-team.html'">
+    Build Team
+</button>
+
+<button onclick="location.href='wk.html'">
+    Select WK
+</button>
+
+<button onclick="location.href='batsman.html'">
+    Batsman
+</button>
+
+<button onclick="location.href='allrounder.html'">
+    All Rounder
+</button>
+
+<button onclick="location.href='bowler.html'">
+BOWLER
+</button>
+
+<button onclick="location.href='preview.html'">
+    Finish Team
+</button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= PLAYERS ================= -->
+
+    <section id="players">
+
+        <h2>Available Players</h2>
+
+        <div class="player-container">
+            
+
+            <!-- JavaScript will create player cards -->
+
+        </div>
+
+    </section>
+
+    <!-- ================= TEAM SUMMARY ================= -->
+
+    <section id="team">
+
+        <h2>Fantasy XI</h2>
+
+        <div class="team-summary">
+
+            <div class="box">
+                <h3>Players</h3>
+                <span id="count">
+                    0 / 11
+                </span>
+            </div>
+
+            <div class="box">
+                <h3>Credits Left</h3>
+                <span id="credits">
+                    100
+                </span>
+            </div>
+
+            <div class="box">
+                <h3>Captain</h3>
+                <span id="captain">
+                    --
+                </span>
+            </div>
+
+            <div class="box">
+                <h3>Vice Captain</h3>
+                <span id="viceCaptain">
+                    --
+                </span>
+            </div>
+
+        </div>
+
+        <button id="previewBtn">
+            Preview Team
+        </button>
+
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+            © 2026 Fantasy XI | Designed with ❤️ using HTML, CSS & JavaScript
+        </p>
+
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>

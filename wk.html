@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Select Wicket Keepers</title>
+
+<link rel="stylesheet" href="build-team.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+.players{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+padding:40px;
+}
+
+.card{
+background:#112e42;
+padding:20px;
+border-radius:15px;
+text-align:center;
+transition:.3s;
+color:white;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card img{
+width:120px;
+height:120px;
+border-radius:50%;
+object-fit:cover;
+margin-bottom:15px;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:#00abf0;
+color:white;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+background:#0088cc;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+padding:20px 40px;
+background:#081b29;
+color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h2>🏏 Fantasy XI</h2>
+
+<a href="build-team.html" style="color:white;text-decoration:none;">⬅ Back</a>
+
+</header>
+
+<center>
+
+<h1>Select Wicket Keepers</h1>
+
+<p>Select up to 2 Wicket Keepers</p>
+
+</center>
+
+<div class="players">
+
+<div class="card">
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0rMMH-BYEd2UYbyIY1VIk3HxJM2XYVyAet76Qn7NX9Q&s=1024">
+
+<h2>MS Dhoni</h2>
+
+<p>India</p>
+
+<p>Credits : 9</p>
+
+<button onclick="selectPlayer('MS Dhoni')">
+
+Select
+
+</button>
+
+</div>
+
+<div class="card">
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjV_6dlyOqwHvG6Yxyx-gBtU45MVFMvns4OiDcO7YvQg&s=1024">
+
+<h2>KL Rahul</h2>
+
+<p>India</p>
+
+<p>Credits : 8.5</p>
+
+<button onclick="selectPlayer('KL Rahul')">
+
+Select
+
+</button>
+
+</div>
+
+<div class="card">
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSY764ktHRWON47GZ-7w0i_vz97gkyhtVGYY7nF7SeEug&s=1024">
+
+<h2>Rishabh Pant</h2>
+
+<p>India</p>
+
+<p>Credits : 9.5</p>
+
+<button onclick="selectPlayer('Rishabh Pant')">
+    select
+</button>
+</div>  
+<div class="next">
+
+<button onclick="location.href='batsman.html'">
+
+Next ➜ Select Batsmen
+
+</button>
+
+</center>
+
+<script>
+
+let wk=[];
+
+function selectPlayer(name){
+
+if(wk.includes(name)){
+
+alert("Already Selected");
+
+return;
+
+}
+
+if(wk.length>=2){
+
+alert("Only 2 Wicket Keepers Allowed");
+
+return;
+
+}
+
+wk.push(name);
+
+localStorage.setItem("wk",JSON.stringify(wk));
+
+alert(name+" Selected");
+
+}
+
+</script>
+ <script src="script.js"></script>
+
+</body>
+</html>

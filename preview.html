@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Fantasy XI Preview</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:#081b29;
+color:white;
+}
+
+header{
+background:#112e42;
+padding:20px;
+text-align:center;
+}
+
+.container{
+width:90%;
+max-width:900px;
+margin:30px auto;
+}
+
+.section{
+background:#112e42;
+padding:20px;
+margin-bottom:20px;
+border-radius:10px;
+}
+
+.section h2{
+margin-bottom:15px;
+color:#FFD700;
+}
+
+.player{
+padding:10px;
+margin:8px 0;
+background:#1c4d6e;
+border-radius:8px;
+}
+
+.total{
+background:#00abf0;
+padding:15px;
+border-radius:10px;
+font-size:22px;
+text-align:center;
+margin:20px 0;
+}
+
+.buttons{
+text-align:center;
+margin-top:30px;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:#FFD700;
+cursor:pointer;
+font-size:17px;
+margin:10px;
+}
+
+button:hover{
+background:orange;
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🏏 Fantasy XI Preview</h1>
+
+</header>
+
+<div class="container">
+
+<div class="section">
+
+<h2>🧤 Wicket Keepers</h2>
+
+<div id="wk"></div>
+
+</div>
+
+<div class="section">
+
+<h2>🏏 Batsmen</h2>
+
+<div id="bat"></div>
+
+</div>
+
+<div class="section">
+
+<h2>⭐ All Rounders</h2>
+
+<div id="ar"></div>
+
+</div>
+
+<div class="section">
+
+<h2>🎯 Bowlers</h2>
+
+<div id="bowl"></div>
+
+</div>
+
+<div class="total">
+
+Total Players :
+<span id="totalPlayers">0</span>/11
+
+</div>
+
+<div class="buttons">
+
+<button onclick="saveTeam()">
+
+Save Team
+
+</button>
+
+<button onclick="resetTeam()">
+
+Create New Team
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+let wk = JSON.parse(localStorage.getItem("wk")) || [];
+
+let bat = JSON.parse(localStorage.getItem("batsmen")) || [];
+
+let ar = JSON.parse(localStorage.getItem("allrounders")) || [];
+
+let bowl = JSON.parse(localStorage.getItem("bowlers")) || [];
+
+function displayPlayers(list,id){
+
+const container=document.getElementById(id);
+
+container.innerHTML="";
+
+list.forEach(player=>{
+
+container.innerHTML +=
+
+`<div class="player">${player}</div>`;
+
+});
+
+}
+
+displayPlayers(wk,"wk");
+
+displayPlayers(bat,"bat");
+
+displayPlayers(ar,"ar");
+
+displayPlayers(bowl,"bowl");
+
+document.getElementById("totalPlayers").innerHTML=
+
+wk.length+
+
+bat.length+
+
+ar.length+
+
+bowl.length;
+
+function saveTeam(){
+
+alert("🎉 Congratulations!\n\nFantasy XI Saved Successfully.");
+
+}
+
+function resetTeam(){
+
+localStorage.clear();
+
+window.location.href="index.html";
+
+}
+
+</script>
+ <script src="script.js"></script>
+
+</body>
+</html>
